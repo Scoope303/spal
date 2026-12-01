@@ -1,19 +1,33 @@
 using UnityEngine;
 
-public class BoxScript : MonoBehaviour
+public class BrickSpawner : MonoBehaviour
 {
-    private Transform position;
-   public void DeleteThis()
+    public float width = 10f;
+    public float height = 6f;
+    public GameObject brickPrefab;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
     {
-        Destroy(this.gameObject);
+        CreateBricks();
     }
 
-    public void Awake()
+    // Update is called once per frame
+    void Update()
     {
-        position = transform;
+
     }
 
-    private void Update()
-    { 
+    void CreateBricks()
+    {
+        for (int i = 0; i < width; i++)
+        {
+            for (int j = 0; j < height; j++)
+            {
+                Vector3 position = new Vector3(transform.position.x + i, transform.position.y + j * 1.2f, 0);
+                GameObject g0 = Instantiate(brickPrefab, position, Quaternion.identity);
+                g0.SetActive(true);
+
+            }
+        }
     }
 }
