@@ -1,8 +1,10 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BrickSpawner : MonoBehaviour
 {
-    public float width = 10f;
+    public float width = 15f;
     public float height = 6f;
     public GameObject brickPrefab;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -26,8 +28,15 @@ public class BrickSpawner : MonoBehaviour
                 Vector3 position = new Vector3(transform.position.x + i, transform.position.y + j * 1.2f, 0);
                 GameObject g0 = Instantiate(brickPrefab, position, Quaternion.identity);
                 g0.SetActive(true);
-
             }
+
+    
+        }
+
+        void Restart()
+        {
+            Time.timeScale = 1;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 }
