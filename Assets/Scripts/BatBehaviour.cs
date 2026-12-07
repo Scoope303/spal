@@ -4,7 +4,7 @@ using static UnityEngine.UIElements.UxmlAttributeDescription;
 public class NewMonoBehaviourScript : MonoBehaviour
 {
     float speed = 7f;
-
+    public Animator ani;
 
     void Update()
     {
@@ -14,4 +14,9 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     }
 
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        ani.SetTrigger("Hit");
+
+    }
 }
