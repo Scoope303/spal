@@ -6,10 +6,16 @@ public class BrickSpawner : MonoBehaviour
 {
     public float width = 15f;
     public float height = 6f;
+
+    public int Boxtotal;
+    public bool Finish;
+
     public GameObject brickPrefab;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Boxtotal = 0;
+        Finish = false;
         CreateBricks();
     }
 
@@ -28,15 +34,13 @@ public class BrickSpawner : MonoBehaviour
                 Vector3 position = new Vector3(transform.position.x + i, transform.position.y + j * 1.2f, 0);
                 GameObject g0 = Instantiate(brickPrefab, position, Quaternion.identity);
                 g0.SetActive(true);
+                Boxtotal += 1;
             }
 
     
         }
 
-        void Restart()
-        {
-            Time.timeScale = 1;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        }
+
+        Finish = true;
     }
 }

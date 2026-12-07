@@ -17,6 +17,7 @@ public class BallBehaviour : MonoBehaviour
 
     public int score;
     int lives = 5;
+    public int BoxDestroy;
 
     public TMP_Text ScoreText;
     public GameObject[] livesImage;
@@ -25,6 +26,7 @@ public class BallBehaviour : MonoBehaviour
     void Start()
     {
         score = 0;
+        BoxDestroy = 0;
         ScoreText.text = score.ToString();
         rb = GetComponent<Rigidbody2D>();
 
@@ -69,6 +71,7 @@ public class BallBehaviour : MonoBehaviour
                 Destroy(collision.gameObject);
                 score += 10;
                 ScoreText.text = score.ToString();
+                BoxDestroy += 1;
                 break;
 
             case "Dead":
